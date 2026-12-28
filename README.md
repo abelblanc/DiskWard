@@ -1,3 +1,5 @@
+# **AI SLOP - 100% VIBE CODED**
+
 # DiskWard
 
 DiskWard is a local, open-source disk-cleanup utility for Windows, written in Rust. It helps you review potential cleanup candidates without automatically deleting files.

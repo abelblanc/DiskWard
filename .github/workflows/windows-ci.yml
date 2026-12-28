@@ -1,0 +1,48 @@
+name: Windows CI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'locales/**'
+      - 'assets/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'rust-toolchain.toml'
+      - '.github/workflows/windows-ci.yml'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install Rust MSVC
+        run: rustup toolchain install 1.101.0-x86_64-pc-windows-msvc --profile minimal
+      - name: Test application
+        run: cargo +1.101.0-x86_64-pc-windows-msvc test --release --locked
+      - name: Build application
+        run: cargo +1.101.0-x86_64-pc-windows-msvc build --release --locked --bin diskward
+      - name: Test installer with synthetic fixture
+        shell: pwsh
+        run: |
+          $env:DISKWARD_PAYLOAD = (Resolve-Path .\target\release\diskward.exe).Path
+          cargo +1.101.0-x86_64-pc-windows-msvc test --release --locked --features installer --bin diskward-setup
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $env:DISKWARD_PAYLOAD = (Resolve-Path .\target\release\diskward.exe).Path
+          cargo +1.101.0-x86_64-pc-windows-msvc build --release --locked --features installer --bin diskward-setup

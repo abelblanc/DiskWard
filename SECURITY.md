@@ -4,7 +4,7 @@ DiskWard 0.4 is a beta candidate. Please test only with nonessential data and ke
 
 ## Reporting vulnerabilities
 
-Use the repository's private vulnerability reporting feature if available, or contact the maintainer privately. Do not post exploit details, logs containing private information, or personal file paths in a public issue.
+When private vulnerability reporting is enabled, use the [private reporting form](https://github.com/abelblanc/DiskWard/security/advisories/new). Until that feature is available, open an issue asking the maintainer (Abel Blanc) for a private contact method, without including vulnerability details. Never post exploit details, private logs, or personal file paths in a public issue.
 
 ## Cleanup safeguards
 
